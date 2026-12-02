@@ -293,12 +293,12 @@ const HeaderProfileDrawer = () => {
               </Suspense>
             </HeaderProfileLink>
           )}
-          {windowWidth >= 900 && personViewedInDrawer.jazzHrUrl && personViewedInDrawer.jazzHrUrl.endsWith('/profile') && (
+          {windowWidth >= 900 && personViewedInDrawer.jazzHrUrl && personViewedInDrawer.jazzHrUrl.includes('/profile') && (
             <HeaderProfileLink>
               <Suspense fallback={<></>}>
                 <OpenExternalWebSite
                   linkIdAttribute="jazzHrEmailsUrlId"
-                  url={personViewedInDrawer.jazzHrUrl.replace(/\/profile$/, '/message')}
+                  url={personViewedInDrawer.jazzHrUrl.replace(/\/profile?.*/, '/message')}
                   target="_blank"
                   body={(
                     <HeaderProfileLinkSpan>

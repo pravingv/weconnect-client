@@ -165,11 +165,11 @@ function DisplayWhatToDoTextAsActiveJSX ({ taskDefinition, personId }) {
   ) : <>JazzHR documents</>;
 
   // Open JazzHR emails section
-  const jazzHrEmailsUrlJsx = (person.jazzHrUrl && person.jazzHrUrl.endsWith('/profile')) ? (
+  const jazzHrEmailsUrlJsx = (person.jazzHrUrl && person.jazzHrUrl.includes('/profile')) ? (
     <Suspense fallback={<></>}>
       <OpenExternalWebSite
         linkIdAttribute="jazzHrEmailsUrlId"
-        url={person.jazzHrUrl.replace(/\/profile$/, '/message')}
+        url={person.jazzHrUrl.replace(/\/profile?.*/, '/message')}
         target="_blank"
         body={(
           <span>

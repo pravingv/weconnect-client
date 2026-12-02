@@ -95,12 +95,12 @@ const VisibleProfile = ({ personId }) => {
               />
             </Suspense>
           </FieldValueLight>
-          {person.jazzHrUrl.endsWith('/profile') && (
+          {person.jazzHrUrl.includes('/profile') && (
             <FieldValueLight>
               <Suspense fallback={<></>}>
                 <OpenExternalWebSite
                   linkIdAttribute="jazzHrEmailsUrlId"
-                  url={person.jazzHrUrl.replace(/\/profile$/, '/message')}
+                  url={person.jazzHrUrl.replace(/\/profile?.*/, '/message')}
                   target="_blank"
                   body={(
                     <span>
