@@ -28,14 +28,6 @@ const TasksDataRetrieve = () => {
     }
   }, [personListRetrieveResults, allPeopleCache, dispatch]);
 
-  const personSaveId = getAppContextValue('personActionPersonId');
-  const personRetrieveResults = useFetchData(['person-list-retrieve'], { personId: personSaveId }, METHOD.GET, personSaveId > 0, { queryKey: ['person-list-retrieve', personSaveId] });
-  useEffect(() => {
-    if (personRetrieveResults) {
-      capturePersonListRetrieveData(personRetrieveResults, apiDataCache, dispatch);
-    }
-  }, [personRetrieveResults, allPeopleCache, dispatch]);
-
   const taskDefinitionListRetrieveResults = useFetchData(['task-definition-list-retrieve'], {}, METHOD.GET);
   useEffect(() => {
     if (taskDefinitionListRetrieveResults) {
