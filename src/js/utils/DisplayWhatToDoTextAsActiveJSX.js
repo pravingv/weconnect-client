@@ -169,7 +169,7 @@ function DisplayWhatToDoTextAsActiveJSX ({ taskDefinition, personId }) {
     <Suspense fallback={<></>}>
       <OpenExternalWebSite
         linkIdAttribute="jazzHrEmailsUrlId"
-        url={person.jazzHrUrl.replace(/\/profile?.*/, '/message')}
+        url={person.jazzHrUrl.replace(/\/profile(?=[/?#]|$)/, '/message')}
         target="_blank"
         body={(
           <span>

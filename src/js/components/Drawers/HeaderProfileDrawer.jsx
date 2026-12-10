@@ -298,7 +298,7 @@ const HeaderProfileDrawer = () => {
               <Suspense fallback={<></>}>
                 <OpenExternalWebSite
                   linkIdAttribute="jazzHrEmailsUrlId"
-                  url={personViewedInDrawer.jazzHrUrl.replace(/\/profile?.*/, '/message')}
+                  url={personViewedInDrawer.jazzHrUrl.replace(/\/profile(?=[/?#]|$)/, '/message')}
                   target="_blank"
                   body={(
                     <HeaderProfileLinkSpan>

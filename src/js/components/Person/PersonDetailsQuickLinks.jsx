@@ -69,7 +69,7 @@ const PersonDetailsQuickLinks = ({ person, teamId }) => {
           <Suspense fallback={<></>}>
             <StyledOpenExternalWebsite
               linkIdAttribute="jazzHrEmailsUrl"
-              url={person.jazzHrUrl.replace(/\/profile?.*/, '/message')}
+              url={person.jazzHrUrl.replace(/\/profile(?=[/?#]|$)/, '/message')}
               target="_blank"
               body={(
                 <span>
@@ -79,7 +79,7 @@ const PersonDetailsQuickLinks = ({ person, teamId }) => {
               )}
             />
           </Suspense>
-          <CopyToClipboard text={person.jazzHrUrl.replace(/\/profile?.*/, '/message')} onCopy={() => copyJazzHrEmails()}>
+          <CopyToClipboard text={person.jazzHrUrl.replace(/\/profile(?=[/?#]|$)/, '/message')} onCopy={() => copyJazzHrEmails()}>
             <ContentCopyStyled />
           </CopyToClipboard>
         </QuickLinksRow>
