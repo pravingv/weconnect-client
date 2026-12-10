@@ -177,14 +177,22 @@ const usePersonSaveMutation = () => {
         console.log('usePersonSaveMutation onSuccess failed results:', results);
       } else if (results.personId >= 0) {
         // console.log('usePersonSave personId:', results.personId, ', results: ', results);
-        allPeopleCacheNew[results.personId] = results;
+        const updatedPerson = { ...allPeopleCacheNew[results.personId], ...results };
+        allPeopleCacheNew[results.personId] = updatedPerson;
         dispatch({ type: 'updateByKeyValue', key: 'allPeopleCache', value: allPeopleCacheNew });
         // For some reason, after this dispatch, the new person values appear and then there is an immediate roll-back to the previous person values.
         // We use this to counteract the roll back to the previous person values.
-        setAppContextValue('personActionPersonId', results.personId);
-        queryClient.refetchQueries({ queryKey: ['person-list-retrieve',results.personId], refetchType: 'active', exact: true, force: true })
-          // .then(() => console.log('userPersonSaveMutation person-list-retrieve refetch completed'))
-          .catch((error) => console.error('userPersonSaveMutation person-list-retrieve refetch failed:', error));
+        // Fix to prevent roll-back of updated person values after dispatch by updating person-list-retrieve cache entryin react query state.
+        queryClient.setQueryData(['person-list-retrieve'], (oldData) => {
+          if (!oldData || !Array.isArray(oldData.personList)) return oldData;
+          const exists = oldData.personList.some((p) => p.personId === results.personId);
+          return {
+            ...oldData,
+            personList: exists
+              ? oldData.personList.map((p) => (p.personId === results.personId ? { ...p, ...updatedPerson } : p))
+      : [...oldData.personList, updatedPerson],
+  };
+});
       } else {
         console.log('usePersonSaveMutation personId not >= 0:', results);
       }
