@@ -159,7 +159,7 @@ const usePersonAwaySaveMutation = () => {
 
 const usePersonSaveMutation = () => {
   const queryClient = useQueryClient();
-  const { apiDataCache, setAppContextValue } = useConnectAppContext();
+  const { apiDataCache } = useConnectAppContext();
   const dispatch = useConnectDispatch();
   // console.log('mutations usePersonSaveMutation called');
 
