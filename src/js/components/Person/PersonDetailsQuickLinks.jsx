@@ -16,10 +16,17 @@ const PersonDetailsQuickLinks = ({ person, teamId }) => {
   const { apiDataCache } = useConnectAppContext();
   const { viewerAccessRights, viewerTeamAccessRights } = apiDataCache;
 
+  const [gitHubCopied, setGitHubCopied] = useState(false);
   const [jazzHrEmailsCopied, setJazzHrEmailsCopied] = useState(false);
   const [jazzHrProfileCopied, setJazzHrProfileCopied] = useState(false);
   const [linkedInCopied, setLinkedInCopied] = useState(false);
 
+  const copyGitHub = () => {
+    setGitHubCopied(true);
+    setTimeout(() => {
+      setGitHubCopied(false);
+    }, 1500);
+  };
   const copyJazzHrEmails = () => {
     setJazzHrEmailsCopied(true);
     setTimeout(() => {
@@ -100,6 +107,26 @@ const PersonDetailsQuickLinks = ({ person, teamId }) => {
             />
           </Suspense>
           <CopyToClipboard text={person.linkedInUrl} onCopy={() => copyLinkedIn()}>
+            <ContentCopyStyled />
+          </CopyToClipboard>
+        </QuickLinksRow>
+      )}
+      {person.githubUrl && (
+        <QuickLinksRow>
+          <Suspense fallback={<></>}>
+            <StyledOpenExternalWebsite
+              linkIdAttribute="githubUrl"
+              url={person.githubUrl}
+              target="_blank"
+              body={(
+                <span>
+                  <LaunchStyled />
+                  {gitHubCopied ? 'Copied!' : 'GitHub'}
+                </span>
+              )}
+            />
+          </Suspense>
+          <CopyToClipboard text={person.githubUrl} onCopy={() => copyGitHub()}>
             <ContentCopyStyled />
           </CopyToClipboard>
         </QuickLinksRow>

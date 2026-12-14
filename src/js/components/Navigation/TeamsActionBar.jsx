@@ -154,6 +154,7 @@ const TeamsActionBar = () => {
       UploadedImageUrlSmall: p.uploadedImageUrlSmall,
       JazzHrUrl: p.jazzHrUrl,
       LinkedInUrl: p.linkedInUrl,
+      GitHubUrl: p.githubUrl,
       DateCreated: p.dateCreated,
       DateEmailCreated: p.dateEmailCreated,
       DateEndDate: p.dateEndDate,

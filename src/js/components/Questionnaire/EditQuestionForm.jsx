@@ -20,6 +20,7 @@ const PERSON_FIELDS_ACCEPTED_FROM_QUESTIONNAIRE = [
   'emailPersonal',
   'firstName',
   'firstNamePreferred',
+  'githubUrl',
   'hoursPerWeekEstimate',
   'jobTitle',
   'lastName',

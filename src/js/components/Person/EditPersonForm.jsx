@@ -69,6 +69,7 @@ const EditPersonForm = ({ classes }) => {
   const emailPreferredInputRef = useRef('');
   const firstNameInputRef = useRef('');
   const firstNamePreferredInputRef = useRef('');
+  const gitHubUrlInputRef = useRef('');
   const hoursPerWeekEstimateInputRef = useRef('');
   const isHiringManagerInputRef = useRef(false);
   const isInternInputRef = useRef(false);
@@ -151,6 +152,7 @@ const EditPersonForm = ({ classes }) => {
     activePerson.emailPreferred = emailPreferredInputRef.current.value;
     activePerson.firstName = firstNameInputRef.current.value;
     activePerson.firstNamePreferred = firstNamePreferredInputRef.current.value;
+    activePerson.githubUrl = gitHubUrlInputRef.current.value;
     activePerson.lastName = lastNameInputRef.current.value;
     activePerson.linkedInUrl = linkedInUrlInputRef.current.value;
     activePerson.location = locationInputRef.current.value;
@@ -398,6 +400,36 @@ const EditPersonForm = ({ classes }) => {
                   body={(
                     <span>
                       LinkedIn profile
+                      <LaunchStyled />
+                    </span>
+                  )}
+                />
+              </Suspense>
+            </QuickLink>
+          </QuickLinkList>
+        )}
+        <TextField
+          defaultValue={activePerson.githubUrl || ''}
+          id="gitHubUrlToBeSaved"
+          inputRef={gitHubUrlInputRef}
+          label="GitHub URL"
+          margin="dense"
+          name="gitHubUrlToBeSaved"
+          onChange={() => setSaveButtonActive(true)}
+          placeholder="GitHub URL"
+          variant="outlined"
+        />
+        {activePerson.githubUrl && (
+          <QuickLinkList>
+            <QuickLink>
+              <Suspense fallback={<></>}>
+                <OpenExternalWebSite
+                  linkIdAttribute="githubUrlId"
+                  url={activePerson.githubUrl}
+                  target="_blank"
+                  body={(
+                    <span>
+                      GitHub profile
                       <LaunchStyled />
                     </span>
                   )}

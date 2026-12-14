@@ -133,6 +133,25 @@ const VisibleProfile = ({ personId }) => {
           </FieldValueLight>
         </OneRow>
       )}
+      {person.githubUrl && (
+        <OneRow>
+          <FieldValueLight>
+            <Suspense fallback={<></>}>
+              <OpenExternalWebSite
+                linkIdAttribute="githubUrlId"
+                url={person.githubUrl}
+                target="_blank"
+                body={(
+                  <span>
+                    GitHub profile
+                    <LaunchStyled />
+                  </span>
+                )}
+              />
+            </Suspense>
+          </FieldValueLight>
+        </OneRow>
+      )}
     </VisibleProfileWrapper>
   );
 };
